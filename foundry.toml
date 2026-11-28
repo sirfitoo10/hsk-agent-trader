@@ -14,7 +14,7 @@ remappings = [
 ]
 
 [rpc_endpoints]
-aevum = "https://rpc-test.qday.info"
+hsk = "https://testnet.hsk.xyz"
 local = "http://127.0.0.1:8545"
 
 [fmt]

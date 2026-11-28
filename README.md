@@ -72,13 +72,29 @@ after revocation all revert — each is covered by a unit test.
 
 ```bash
 # fund a TEST-ONLY deployer wallet with tHSK from the HashKey testnet faucet
+# (https://faucet.hskchain.net/faucet — the RPC root https://testnet.hsk.xyz is the
+# endpoint; the /rpc path does not exist)
 AGENT_ADDRESS=<agent address> forge script script/Deploy.s.sol \
-  --rpc-url https://testnet.hsk.xyz/rpc --broadcast --private-key <test key>
+  --rpc-url hsk --broadcast --account <deployer keystore>
 # then run the agent with RPC_URL / CHAIN_ID=133 and the deployed addresses (see agent/)
 ```
 
-**Deployment (HashKey testnet, chain 133):** _to be filled at deploy time — contract
-addresses, explorer links, and the agent's trade transaction hashes._
+**Deployment (HashKey testnet, chain 133)** — deployed 2026-11-28 from deployer
+`0xc3Cfa7997690571B31eB1d51917Ad8143557b1Ce`, agent `0x744aCcFDdd7Ab1CF5231653C4cf59a8D43fAfF5d`.
+Explorer: https://testnet-explorer.hskchain.net
+
+- TKX (Token X): [0xe522faFCCD2168E144f8902c67eD5642157972c7](https://testnet-explorer.hskchain.net/address/0xe522faFCCD2168E144f8902c67eD5642157972c7)
+- HSKD (HashKey Dollar): [0x8A6ab05E76135aA13369a562E6db6A7FeAc2ad07](https://testnet-explorer.hskchain.net/address/0x8A6ab05E76135aA13369a562E6db6A7FeAc2ad07)
+- MiniAMM: [0xf11f530a30Ca272b633716288D7bE8332F069e98](https://testnet-explorer.hskchain.net/address/0xf11f530a30Ca272b633716288D7bE8332F069e98) — seeded 10,000 TKX / 10,000 HSKD
+- AgentTrader: [0x867Ee6C2D2B1C165B2727556cD69222d38d16001](https://testnet-explorer.hskchain.net/address/0x867Ee6C2D2B1C165B2727556cD69222d38d16001) — funded 1,000 TKX + 1,000 HSKD; rails: 50 max trade / 500 daily cap / 60 s cooldown
+
+**Live agent trade on testnet (2026-11-28):** the deployer sold 800 TKX into the pool
+([dump tx](https://testnet-explorer.hskchain.net/tx/0x6e6b6314dbf2c8d77e0d3f027939e50cc427e3cb6e243718fe9b9e0ee188c3d2)),
+pushing spot to 0.8575 against the agent's rolling TWAP of 0.9822 (deviation 1,269 bps).
+The agent bought the dip within its rails — 40 HSKD → 46.306 TKX
+([agent trade tx](https://testnet-explorer.hskchain.net/tx/0x142dfa6e3fe19c14fcea5d6245fd7dbe2169dede550379fc46135eb10f9f3bd4)) —
+then correctly held while the cooldown blocked further ticks and the TWAP converged.
+AgentTrader balances after: 1,046.306 TKX / 960 HSKD.
 
 ## Why this design
 
